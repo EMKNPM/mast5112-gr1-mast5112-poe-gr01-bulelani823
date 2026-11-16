@@ -450,6 +450,10 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
     setMenuItems((prevItems: MenuItem[]) => prevItems.filter((item) => item.id !== idToRemove));
   };
 
+  const editDishHandler = (dishToEdit: MenuItem) => {
+    navigation.navigate("Dishes", { editItem: dishToEdit });
+  };
+
   // Filter and Search logic combined
   const filteredItems = menuItems.filter((item) => {
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -480,11 +484,17 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
           <Text style={styles.description}>Description: {filteredItems[i].description}</Text>
           <Text style={styles.resultLabel}>Price: R{filteredItems[i].price}</Text>
 
-           <TouchableOpacity onPress={() => removeDishHandler(filteredItems[i].id)}
-          style={styles.deleteButton}>
-            <Text style={styles.deleteButtonText}>Remove</Text>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginTop: 10}}>
+            <TouchableOpacity onPress={() => editDishHandler(filteredItems[i])}
+            style={[styles.deleteButton, {backgroundColor: '#2563EB', flex: 1, marginRight: 6}]}>
+              <Text style={styles.deleteButtonText}>Edit</Text>
+            </TouchableOpacity>
 
-        </TouchableOpacity>
+            <TouchableOpacity onPress={() => removeDishHandler(filteredItems[i].id)}
+            style={[styles.deleteButton, {flex: 1, marginLeft: 6}]}>
+              <Text style={styles.deleteButtonText}>Remove</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       );
     }
