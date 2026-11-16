@@ -442,7 +442,8 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
 }
 
 function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems: MenuItem[]; setMenuItems: any}){
-const [searchQuery, setSearchQuery] = useState('');
+
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
 
   const removeDishHandler = (idToRemove: string) => {
@@ -587,6 +588,160 @@ const [searchQuery, setSearchQuery] = useState('');
     </SafeAreaView>
   );
 
+}
+
+function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: any }) {
+  const [description, setDescription] = useState('');
+  const [course, setCourse] = useState('Starter');
+  const [price, setPrice] = useState('');
+  const [Error, setError] = useState('');
+  const [successful, setSuccessful] = useState('');
+  const [txtDishes, setTxtDishes] = useState<string>('');
+
+  const handleAddDish = () => {
+    if (
+      isEmpty(txtDishes) === false &&
+      isEmpty(description) === false &&
+      isEmpty(course) === false &&
+      isEmpty(price) === false
+    ) {
+      const newDish = {
+        id: Date.now().toString() + Math.random().toString(),
+        name: txtDishes,
+        description: description,
+        course: course,
+        price: price,
+      };
+  
+      setMenuItems((prevItems: any[]) => [...prevItems, newDish]);
+      
+      setTxtDishes('');
+      setDescription('');
+      setPrice('');
+      setError('');
+      setSuccessful('Menu item successfully added!');
+
+      navigation.navigate('Menu');
+    } else {
+      setSuccessful('');
+      setError('Please fill in all required fields!');
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.skillsScroll}>
+        <View style={styles.appContainer}>
+
+          <View style={styles.bannerContainer}>
+            <Image 
+              style={styles.BannerImage}
+              source={require('./images/banners.jpeg')}
+              resizeMode="center"
+            />
+          </View>
+          <Text style={styles.welcomeTitle}>Add a New Dish</Text>
+
+          {Error !== '' && (
+            <View style={styles.errorBox}>
+              <Text style={styles.errorText}>{Error}</Text>
+            </View>
+          )}
+
+          {successful !== '' && (
+            <View style={styles.greetingCard}>
+              <Text style={styles.detailsSubtitle}>{successful}</Text>
+            </View>
+          )}
+
+          <View style={styles.inputWrapper}>
+            <Text style={styles.inputLabel}>Dish Name:</Text>
+            <TextInput
+              style={styles.modernInput}
+              placeholder="e.g. Garlic Bread"
+              placeholderTextColor="#888"
+              value={txtDishes}
+              onChangeText={(text) => setTxtDishes(text)}
+            />
+          </View>
+
+          <View style={styles.inputWrapper}>
+            <Text style={styles.inputLabel}>Description:</Text>
+            <TextInput
+              style={styles.modernInput}
+              placeholder="e.g. Freshly baked bread with butter and garlic"
+              placeholderTextColor="#888"
+              value={description}
+              onChangeText={(text) => setDescription(text)}
+            />
+          </View>
+
+          <View style={styles.inputWrapper}>
+            <Text style={styles.inputLabel}>Select Course:</Text>
+
+            <TouchableOpacity
+              style={styles.languageOption}
+              onPress={() => setCourse('Starter')}
+            >
+              <RadioButton
+                value="Starter"
+                status={course === 'Starter' ? 'checked' : 'unchecked'}
+                onPress={() => setCourse('Starter')}
+                color="#3300ff"
+              />
+              <Text style={styles.languageTitle}>Starter</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.languageOption}
+              onPress={() => setCourse('Main Course')}
+            >
+              <RadioButton
+                value="Main Course"
+                status={course === 'Main Course' ? 'checked' : 'unchecked'}
+                onPress={() => setCourse('Main Course')}
+                color="#3300ff"
+              />
+              <Text style={styles.languageTitle}>Main Course</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.languageOption}
+              onPress={() => setCourse('Dessert')}
+            >
+              <RadioButton
+                value="Dessert"
+                status={course === 'Dessert' ? 'checked' : 'unchecked'}
+                onPress={() => setCourse('Dessert')}
+                color="#3300ff"
+              />
+              <Text style={styles.languageTitle}>Dessert</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.inputWrapper}>
+            <Text style={styles.inputLabel}>Price (R):</Text>
+            <TextInput
+              style={styles.modernInput}
+              placeholder="e.g. 67.00"
+              placeholderTextColor="#888"
+              keyboardType="numeric"
+              value={price}
+              onChangeText={(text) => setPrice(text)}
+            />
+          </View>
+
+          <TouchableOpacity
+            style={styles.primaryButton}
+            onPress={handleAddDish}
+          >
+            <Text style={styles.primaryButtonText}>Submit New Dish</Text>
+          </TouchableOpacity>
+
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -921,14 +1076,34 @@ const styles = StyleSheet.create({
   skillListSection: {
     width: '100%',
   },
+  statsCard: {
+    backgroundColor: '#EFF6FF',
+    borderWidth: 1,
+    borderColor: '#BFDBFE',
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 15,
+    alignItems: 'center',
+    elevation: 2,
+  },
+  statsTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#1E3A8A',
+    marginBottom: 6,
+  },
+  statsText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#1E293B',
+    marginVertical: 2,
+  },
 });
 
-// this is to make the mobile app look more presentable and well put together
 const FadeInView = (props: { children: ReactNode; style?: ViewStyle }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    //the time and the way it will be faded into the screen
     Animated.timing(fadeAnim, {
       toValue: 1,
       duration: 800,
@@ -937,7 +1112,6 @@ const FadeInView = (props: { children: ReactNode; style?: ViewStyle }) => {
   }, [fadeAnim]);
 
   return (
-    //use of props shown in: https://react.dev/learn/passing-props-to-a-component
     <Animated.View style={{ ...props.style, opacity: fadeAnim }}>
       {props.children}
     </Animated.View>
