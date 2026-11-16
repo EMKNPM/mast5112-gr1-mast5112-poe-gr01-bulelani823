@@ -1320,6 +1320,30 @@ subPage: {
   skillsScroll: {
     paddingBottom: 40,
   },
+  filterContainer: { 
+    flexDirection: 'row',
+     justifyContent: 'space-between',
+      marginBottom: 15 
+    },
+  filterButton: {
+     flex: 1,
+      paddingVertical: 8, 
+      marginHorizontal: 2, 
+      backgroundColor: '#E2E8F0', 
+      borderRadius: 6, 
+      alignItems: 'center' 
+    },
+  activeFilterButton: {
+     backgroundColor: '#2563EB' 
+    },
+  filterButtonText: {
+     fontSize: 12, 
+     fontWeight: '600', 
+     color: '#475569' 
+    },
+  activeFilterButtonText: {
+     color: '#FFFFFF' 
+    },
 
 
 });
