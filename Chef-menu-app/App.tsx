@@ -457,6 +457,14 @@ function Menu({navigation, route}:{navigation: any; route: any}){
     setMenuItems((prevItems) => prevItems.filter((_, index) => index !== indexToRemove));
   };
 
+  // Filter and Search logic combined
+  const filteredItems = menuItems.filter((item) => {
+    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                          item.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesFilter = selectedFilter === 'All' || item.course === selectedFilter;
+    return matchesSearch && matchesFilter;
+  });
+
    const renderMenuItems = () => {
     const arrOutput = [];
 
