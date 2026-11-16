@@ -446,15 +446,17 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
 
+  //removing the dish that had been inputted: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
   const removeDishHandler = (idToRemove: string) => {
     setMenuItems((prevItems: MenuItem[]) => prevItems.filter((item) => item.id !== idToRemove));
   };
 
+  //editing the item shown in: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
   const editDishHandler = (dishToEdit: MenuItem) => {
     navigation.navigate("Dishes", { editItem: dishToEdit });
   };
 
-  // Filter and Search logic combined
+  // Filter and Search logic combined: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes
   const filteredItems = menuItems.filter((item) => {
     const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           item.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -600,13 +602,15 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
 
 }
 
-function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: any }) {
-  const [description, setDescription] = useState('');
-  const [course, setCourse] = useState('Starter');
-  const [price, setPrice] = useState('');
+function AddDish({ navigation, route, setMenuItems }: { navigation: any; route?: any; setMenuItems: any }) {
+  const editItem = route?.params?.editItem;
+
+  const [description, setDescription] = useState(editItem ? editItem.description : '');
+  const [course, setCourse] = useState(editItem ? editItem.course : 'Starter');
+  const [price, setPrice] = useState(editItem ? editItem.price : '');
   const [Error, setError] = useState('');
   const [successful, setSuccessful] = useState('');
-  const [txtDishes, setTxtDishes] = useState<string>('');
+  const [txtDishes, setTxtDishes] = useState<string>(editItem ? editItem.name : '');
 
   const handleAddDish = () => {
     if (
@@ -615,21 +619,33 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
       isEmpty(course) === false &&
       isEmpty(price) === false
     ) {
-      const newDish = {
-        id: Date.now().toString() + Math.random().toString(),
-        name: txtDishes,
-        description: description,
-        course: course,
-        price: price,
-      };
-  
-      setMenuItems((prevItems: any[]) => [...prevItems, newDish]);
+      if (editItem) {
+        // Update existing item in place
+        setMenuItems((prevItems: any[]) =>
+          prevItems.map((item) =>
+            item.id === editItem.id
+              ? { ...item, name: txtDishes, description, course, price }
+              : item
+          )
+        );
+        setSuccessful('Menu item successfully updated!');
+      } else {
+        // Create new dish object
+        const newDish = {
+          id: Date.now().toString() + Math.random().toString(),
+          name: txtDishes,
+          description: description,
+          course: course,
+          price: price,
+        };
+        setMenuItems((prevItems: any[]) => [...prevItems, newDish]);
+        setSuccessful('Menu item successfully added!');
+      }
       
       setTxtDishes('');
       setDescription('');
       setPrice('');
       setError('');
-      setSuccessful('Menu item successfully added!');
 
       navigation.navigate('Menu');
     } else {
@@ -650,7 +666,7 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
               resizeMode="center"
             />
           </View>
-          <Text style={styles.welcomeTitle}>Add a New Dish</Text>
+          <Text style={styles.welcomeTitle}>{editItem ? 'Edit Dish' : 'Add a New Dish'}</Text>
 
           {Error !== '' && (
             <View style={styles.errorBox}>
@@ -745,7 +761,7 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
             style={styles.primaryButton}
             onPress={handleAddDish}
           >
-            <Text style={styles.primaryButtonText}>Submit New Dish</Text>
+            <Text style={styles.primaryButtonText}>{editItem ? 'Update Dish' : 'Submit New Dish'}</Text>
           </TouchableOpacity>
 
         </View>
@@ -753,7 +769,6 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
     </SafeAreaView>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
