@@ -729,7 +729,7 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#d6d6d6',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1060,11 +1060,12 @@ const styles = StyleSheet.create({
   },
 });
 
-// Paste this right above function LogInScreen(...)
+// this is to make the mobile app look more presentable and well put together
 const FadeInView = (props: { children: ReactNode; style?: ViewStyle }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    //the time and the way it will be faded into the screen
     Animated.timing(fadeAnim, {
       toValue: 1,
       duration: 800,
@@ -1073,6 +1074,7 @@ const FadeInView = (props: { children: ReactNode; style?: ViewStyle }) => {
   }, [fadeAnim]);
 
   return (
+    //use of props shown in: https://react.dev/learn/passing-props-to-a-component
     <Animated.View style={{ ...props.style, opacity: fadeAnim }}>
       {props.children}
     </Animated.View>
