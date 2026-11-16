@@ -775,7 +775,7 @@ function AddDish({ navigation, route, setMenuItems }: { navigation: any; route?:
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#d6d6d6',
+    backgroundColor: '#b2b5b8',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1052,6 +1052,8 @@ languageOption: {
   },
   scrollContainer: {
     padding: 20,
+    flexGrow: 1,
+    backgroundColor: '#b2b5b8',
   },
   headingPage: {
     color: '#0400ff',
