@@ -442,8 +442,7 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
 }
 
 function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems: MenuItem[]; setMenuItems: any}){
-
-  const [searchQuery, setSearchQuery] = useState('');
+const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
 
   const removeDishHandler = (idToRemove: string) => {
@@ -457,6 +456,16 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
     const matchesFilter = selectedFilter === 'All' || item.course === selectedFilter;
     return matchesSearch && matchesFilter;
   });
+
+  // Calculate statistics: total items, average price, and counts per course type
+  const totalItems = menuItems.length;
+  const averagePrice = totalItems > 0 
+    ? (menuItems.reduce((sum, item) => sum + parseFloat(item.price || '0'), 0) / totalItems).toFixed(2) 
+    : '0.00';
+  
+  const starterCount = menuItems.filter(item => item.course === 'Starter').length;
+  const mainCourseCount = menuItems.filter(item => item.course === 'Main Course').length;
+  const dessertCount = menuItems.filter(item => item.course === 'Dessert').length;
 
    const renderMenuItems = () => {
     const arrOutput = [];
@@ -495,6 +504,14 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
           
           {/* Header Banner Section */}
           <Text style={styles.welcomeTitle}>Chef Dean's Menu</Text>
+
+          {/* Menu Statistics Summary Card (POE Requirement) */}
+          <View style={styles.statsCard}>
+            <Text style={styles.statsTitle}>Menu Statistics Overview</Text>
+            <Text style={styles.statsText}>Total Menu Items: {totalItems}</Text>
+            <Text style={styles.statsText}>Average Price: R{averagePrice}</Text>
+            <Text style={styles.statsText}>Starters: {starterCount} | Main Courses: {mainCourseCount} | Desserts: {dessertCount}</Text>
+          </View>
 
           {/* Search Bar Feature */}
           <View style={styles.inputWrapper}>
@@ -570,161 +587,6 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
     </SafeAreaView>
   );
 
-}
-
-function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: any }) {
-  //variables of the different components needed to add new dis
-  const [description, setDescription] = useState('');
-  const [course, setCourse] = useState('Starter');
-  const [price, setPrice] = useState('');
-  const [Error, setError] = useState('');
-  const [successful, setSuccessful] = useState('');
-  const [txtDishes, setTxtDishes] = useState<string>('');
-
-  const handleAddDish = () => {
-    if (
-      isEmpty(txtDishes) === false &&
-      isEmpty(description) === false &&
-      isEmpty(course) === false &&
-      isEmpty(price) === false
-    ) {
-      const newDish = {
-        id: Date.now().toString() + Math.random().toString(),
-        name: txtDishes,
-        description: description,
-        course: course,
-        price: price,
-      };
-  
-      setMenuItems((prevItems: any[]) => [...prevItems, newDish]);
-      
-      setTxtDishes('');
-      setDescription('');
-      setPrice('');
-      setError('');
-      setSuccessful('Menu item successfully added!');
-
-      navigation.navigate('Menu');
-    } else {
-      setSuccessful('');
-      setError('Please fill in all required fields!');
-    }
-  };
-
-  return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.skillsScroll}>
-        <View style={styles.appContainer}>
-
-          <View style={styles.bannerContainer}>
-            <Image 
-              style={styles.BannerImage}
-              source={require('./images/banners.jpeg')}
-              resizeMode="center"
-            />
-          </View>
-          <Text style={styles.welcomeTitle}>Add a New Dish</Text>
-
-          {Error !== '' && (
-            <View style={styles.errorBox}>
-              <Text style={styles.errorText}>{Error}</Text>
-            </View>
-          )}
-
-          {successful !== '' && (
-            <View style={styles.greetingCard}>
-              <Text style={styles.detailsSubtitle}>{successful}</Text>
-            </View>
-          )}
-
-          <View style={styles.inputWrapper}>
-            <Text style={styles.inputLabel}>Dish Name:</Text>
-            <TextInput
-              style={styles.modernInput}
-              placeholder="e.g. Garlic Bread"
-              placeholderTextColor="#888"
-              value={txtDishes}
-              onChangeText={(text) => setTxtDishes(text)}
-            />
-          </View>
-
-          <View style={styles.inputWrapper}>
-            <Text style={styles.inputLabel}>Description:</Text>
-            <TextInput
-              style={styles.modernInput}
-              placeholder="e.g. Freshly baked bread with butter and garlic"
-              placeholderTextColor="#888"
-              value={description}
-              onChangeText={(text) => setDescription(text)}
-            />
-          </View>
-
-          <View style={styles.inputWrapper}>
-            <Text style={styles.inputLabel}>Select Course:</Text>
-
-            <TouchableOpacity
-              style={styles.languageOption}
-              onPress={() => setCourse('Starter')}
-            >
-              <RadioButton
-                value="Starter"
-                status={course === 'Starter' ? 'checked' : 'unchecked'}
-                onPress={() => setCourse('Starter')}
-                color="#3300ff"
-              />
-              <Text style={styles.languageTitle}>Starter</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.languageOption}
-              onPress={() => setCourse('Main Course')}
-            >
-              <RadioButton
-                value="Main Course"
-                status={course === 'Main Course' ? 'checked' : 'unchecked'}
-                onPress={() => setCourse('Main Course')}
-                color="#3300ff"
-              />
-              <Text style={styles.languageTitle}>Main Course</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.languageOption}
-              onPress={() => setCourse('Dessert')}
-            >
-              <RadioButton
-                value="Dessert"
-                status={course === 'Dessert' ? 'checked' : 'unchecked'}
-                onPress={() => setCourse('Dessert')}
-                color="#3300ff"
-              />
-              <Text style={styles.languageTitle}>Dessert</Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.inputWrapper}>
-            <Text style={styles.inputLabel}>Price (R):</Text>
-            <TextInput
-              style={styles.modernInput}
-              placeholder="e.g. 67.00"
-              placeholderTextColor="#888"
-              keyboardType="numeric"
-              value={price}
-              onChangeText={(text) => setPrice(text)}
-            />
-          </View>
-
-          <TouchableOpacity
-            style={styles.primaryButton}
-            onPress={handleAddDish}
-          >
-            <Text style={styles.primaryButtonText}>Submit New Dish</Text>
-          </TouchableOpacity>
-
-        </View>
-      </ScrollView>
-    </SafeAreaView>
-  );
 }
 
 const styles = StyleSheet.create({
