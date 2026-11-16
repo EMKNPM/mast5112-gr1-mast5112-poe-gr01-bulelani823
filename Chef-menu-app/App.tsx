@@ -737,52 +737,18 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
             />
           </View>
 
-          {/* Add Item Action Button 
-          https://stackoverflow.com/questions/74266881/how-to-return-values-from-second-screen-to-first-screen (this is an example of how to storage info on diff screens*/}
-          <TouchableOpacity 
-          style={styles.primaryButton}
-          activeOpacity={0.8}
-          onPress={() => {
-        if ((isEmpty(txtDishes)==false) || (isEmpty(description)==false) || (isEmpty(course)==false) || (isEmpty(price)==false)){
-
-        navigation.navigate('Menu', {
-        newDish: {
-        name: txtDishes,
-        description: description,
-        course: course,
-        price: price,
-        }
-        });
-
-        console.log("Name: " + txtDishes + 
-           "Description: " + description +    
-           "Course: " + course + 
-           "Price: " + price )
-
-      setError("");
-      }
-      else{
-        setError("Please add all the fields");
-      }  
-
-      }}
-      >
-        <Text style={styles.primaryButtonText}>+ Save Menu Item</Text>
-        </TouchableOpacity>
-
-          {/* Cancel Button */}
           <TouchableOpacity
-            style={styles.deleteButton}
-            onPress={() => navigation.navigate("Menu")}
+            style={styles.primaryButton}
+            onPress={handleAddDish}
           >
-            <Text style={styles.deleteButtonText}>Cancel</Text>
+            <Text style={styles.primaryButtonText}>Submit New Dish</Text>
           </TouchableOpacity>
-
 
         </View>
       </ScrollView>
     </SafeAreaView>
   );
+
 }
 
 {/*the variables of the mobile app*/}
