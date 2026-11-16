@@ -42,6 +42,10 @@ chrome-native://pdf/link?url=content%3A%2F%2Fmedia%2Fexternal%2Fdownloads%2F3036
 https://youtu.be/zP9deU_XKDM?si=EwOKngRLvuNVM5tL (Part 2)
 
 ## References
+
+* react-native. 2026. how to do props and the understanding behind how they are able to attain info and make it transfer to different places. Available at: https://react.dev/learn/passing-props-to-a-component
+(Accessed: 16th Novemeber 2026)
+
 * React-native. 2026. Core components of the react native. Available at: https://reactnative.dev/docs/components-and-apis (Accessed: 12th October 2026)
   
 * About React. 2026. How to do comments. Available at: https://aboutreact.com/react-native-comments/ (Accessed: 12th October 2026)
