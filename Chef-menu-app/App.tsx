@@ -24,7 +24,8 @@ type MenuItem = {
 const Stack = createNativeStackNavigator();
 
 export default function App() {
-const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+
   return(
     <NavigationContainer>
       <Stack.Navigator
@@ -56,21 +57,21 @@ const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
         ></Stack.Screen>
 
         <Stack.Screen name="Menu" 
-        component={Menu}
         options={{ 
           title: 'Restaurent Menu' 
           }}
           >
+          {(props) => <Menu {...props} menuItems={menuItems} setMenuItems={setMenuItems} />}
         </Stack.Screen>
 
        <Stack.Screen 
-  name="Dishes"
-  options={{
-    title: 'AddDishScreen'
-  }}
->
-  {(props) => <AddDish {...props} setMenuItems={setMenuItems} />}
-</Stack.Screen>
+        name="Dishes"
+        options={{
+          title: 'AddDishScreen'
+        }}
+      >
+        {(props) => <AddDish {...props} setMenuItems={setMenuItems} />}
+      </Stack.Screen>
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -259,7 +260,6 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
   };
 
   return(
-    // FIXED: Removed fixed height restriction {height: 600} so content bounds expand naturally
     <ScrollView contentContainerStyle={styles.scrollContainer}>
 
      <View style={styles.mainInnerContainer} >
@@ -441,26 +441,13 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
   )
 }
 
-function Menu({navigation, route}:{navigation: any; route: any}){
+function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems: MenuItem[]; setMenuItems: any}){
 
-  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
-  //new elements added to fall under POE requirements
-  //used to filter and search the products inputted
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
 
-  //this is the linking of the info from the adddishscreen to the menu screen
-  useEffect(() => {
-    if (route.params?.newDish){
-      setMenuItems((prevItems) => [...prevItems, route.params.newDish]);
-      // Clear route params so it doesn't duplicate on re-renders
-      navigation.setParams({ newDish: undefined });
-    }
-  }, [route.params?.newDish]);
-
-  //remove dish function has been fixed and to make it easier for the chef to be able to work around with the menu
-  const removeDishHandler = (indexToRemove: number) => {
-    setMenuItems((prevItems) => prevItems.filter((_, index) => index !== indexToRemove));
+  const removeDishHandler = (idToRemove: string) => {
+    setMenuItems((prevItems: MenuItem[]) => prevItems.filter((item) => item.id !== idToRemove));
   };
 
   // Filter and Search logic combined
@@ -477,14 +464,13 @@ function Menu({navigation, route}:{navigation: any; route: any}){
     for (let i = 0; i < filteredItems.length; i++) 
       {
       arrOutput.push(
-        <View key={i} style={styles.resultCard}>
-        {/*menuitems are et as the filteredItems to be able to allow the menu item to be filtered and searched thus making it easier to do two different functionalities at the same time*/}
+        <View key={filteredItems[i].id} style={styles.resultCard}>
           <Text style={styles.resultLanguage}>Name: {filteredItems[i].name}</Text>
           <Text style={styles.inputLabel}>Course: {filteredItems[i].course}</Text>
           <Text style={styles.description}>Description: {filteredItems[i].description}</Text>
           <Text style={styles.resultLabel}>Price: R{filteredItems[i].price}</Text>
 
-           <TouchableOpacity onPress={() => removeDishHandler(menuItems.indexOf(filteredItems[i]))}
+           <TouchableOpacity onPress={() => removeDishHandler(filteredItems[i].id)}
           style={styles.deleteButton}>
             <Text style={styles.deleteButtonText}>Remove</Text>
 
@@ -595,14 +581,12 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
   const [txtDishes, setTxtDishes] = useState<string>('');
 
   const handleAddDish = () => {
-    // Check if any required field is empty using isEmpty()
     if (
       isEmpty(txtDishes) === false &&
       isEmpty(description) === false &&
       isEmpty(course) === false &&
       isEmpty(price) === false
     ) {
-      // Create new dish object with a unique identifier
       const newDish = {
         id: Date.now().toString() + Math.random().toString(),
         name: txtDishes,
@@ -611,20 +595,16 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
         price: price,
       };
   
-      // Append the new dish to the global menuItems array without any limits
       setMenuItems((prevItems: any[]) => [...prevItems, newDish]);
       
-      // Reset form fields and display confirmation message
       setTxtDishes('');
       setDescription('');
       setPrice('');
       setError('');
       setSuccessful('Menu item successfully added!');
 
-      // Navigate back to Menu to view the continuously growing list of items
       navigation.navigate('Menu');
     } else {
-      // Show error message if validation fails
       setSuccessful('');
       setError('Please fill in all required fields!');
     }
@@ -644,21 +624,18 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
           </View>
           <Text style={styles.welcomeTitle}>Add a New Dish</Text>
 
-          {/* Validation Error Display */}
           {Error !== '' && (
             <View style={styles.errorBox}>
               <Text style={styles.errorText}>{Error}</Text>
             </View>
           )}
 
-          {/* Confirmation Success Display */}
           {successful !== '' && (
             <View style={styles.greetingCard}>
               <Text style={styles.detailsSubtitle}>{successful}</Text>
             </View>
           )}
 
-          {/* Dish Name Input */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Dish Name:</Text>
             <TextInput
@@ -670,7 +647,6 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
             />
           </View>
 
-          {/* Description Input */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Description:</Text>
             <TextInput
@@ -682,7 +658,6 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
             />
           </View>
 
-          {/* Course Selection Radio Buttons */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Select Course:</Text>
 
@@ -726,7 +701,6 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
             </TouchableOpacity>
           </View>
 
-          {/* Price Input */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Price (R):</Text>
             <TextInput
@@ -752,9 +726,6 @@ function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: 
   );
 }
 
-
-
-{/*the variables of the mobile app*/}
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -768,36 +739,6 @@ const styles = StyleSheet.create({
   mainCenterContainer: {
      alignItems: 'center' 
   },
-
-  itemName: {
-    color: 'black',
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontSize: 10,
-  },
-  itemDescription: {
-    color: 'black',
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontSize: 10,
-  },
-
-  itemPrice: {
-    color: 'black',
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontSize: 10,
-
-  },
-
-  itemCourse: {
-    color: 'black',
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontSize: 10,
-
-  },
-
   welcomeText: {
     paddingTop: 60,
     paddingBottom: 50,
@@ -807,42 +748,6 @@ const styles = StyleSheet.create({
     fontSize: 40,
     textAlign: 'center',
   },
-
-  mainPicture: {
-    paddingTop: 60,
-    paddingBottom: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  ImageSize: {
-    width: 300,
-    height: 300,
-  },
-
-  InputFlex: {
-    flexDirection: 'row',
-    marginTop: 30,
-    justifyContent: 'space-evenly',
-  },
-
-  HeadingText: {
-    //your style properties
-    color: 'blue',
-    fontWeight: 'bold',
-  },
-
-  InputBox: {
-    color: 'red',
-  },
-
-  TextDetails: {
-    fontWeight: 'bold',
-    color: 'green',
-    fontSize: 30,
-    fontFamily: 'Aplos',
-
-  },
   red: {
     fontFamily: 'Ariel',
     fontSize: 35,
@@ -850,7 +755,6 @@ const styles = StyleSheet.create({
     color: 'red',
     paddingTop: 5,
     textAlign: 'center',
-
   },
   RadioContainer: {
     paddingTop: 50,
@@ -871,27 +775,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#9f9f9f',
     padding: 16,
     elevation: 4,
-    shadowColor: '#000',
-    shadowOffset:{
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
   },
-
-  radioButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  radioLabel: {
-
-    marginLeft: 8,
-    fontSize: 16,
-    color: '#333',
-  },
-
   ViewImage: {
     width: 200,
     height: 300,
@@ -901,79 +785,43 @@ const styles = StyleSheet.create({
     height: 200,
     alignContent: 'center',
   },
-  inputContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 20,
-    borderBottomWidth: 24,
-    borderBottomColor: 'white'
-  },
-  TextInput: {
-    borderWidth: 1,
-    borderColor: 'white',
-    width: '70%',
-    margin: 8,
-    padding: 8,
-
-  },
   appContainer: {
     flex: 1,
     padding: 50,
     paddingHorizontal: 16,
-  
   },
-  skillContainer: {
-    flex: 5,
-  },
-  skillText: {
-    fontSize: 15,
-    marginVertical: 5,
-    borderBottomColor: 'black',
-    borderBottomWidth: 0.5,
-  },
-
   deleteButton: {
     backgroundColor: 'red',
     minHeight: 52,
     borderRadius: 12,
     justifyContent: 'center',
-    alignContent: 'center',
     alignItems: 'center',
     marginTop: 8,
     elevation: 3,
   },
-
   deleteButtonText: {
     color: 'white',
     fontWeight: 'bold',
-    justifyContent: 'center',
-    alignItems: 'center',
   },
-
   inputWrapper:{
     marginBottom: 18,
   },
   inputLabel:{
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '700',
     color: 'grey',
     marginBottom: 8,  
-
   },
   modernInput: {
     height: 52,
     borderWidth: 1,
-    borderColor: 'white',
+    borderColor: '#CBD5E1',
     borderRadius: 12,
     paddingHorizontal: 15,
     fontSize: 15,
     color: 'black',
     backgroundColor: 'white'
-  
   },
-
   logoCircle: {
     width: 150,
     height: 150,
@@ -981,30 +829,20 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     justifyContent: 'center',
     elevation: 6,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.15,
-    shadowRadius: 5,
   },
-
   errorBox: {
     backgroundColor: 'white',
     borderWidth: 1,
-    borderColor: 'light-grey',
+    borderColor: 'lightgrey',
     borderRadius: 10,
     padding: 12,
     marginBottom: 16,
-
   },
   errorText: {
     color: 'red',
     fontSize: 14,
     fontWeight: '600',
   },
-
   logoImage: {
     width: 125,
     height: 125,
@@ -1035,7 +873,6 @@ const styles = StyleSheet.create({
     minHeight: 52,
     borderRadius: 12,
     justifyContent: 'center',
-    alignContent: 'center',
     alignItems: 'center',
     marginTop: 8,
     elevation: 3,
@@ -1053,11 +890,6 @@ const styles = StyleSheet.create({
     paddingBottom: 85,
     alignItems: 'center',
     elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    }
   },
   avatarCircle: {
     width: 70,
@@ -1092,7 +924,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: 'white',
+    borderColor: '#CBD5E1',
     paddingVertical: 10,
     paddingHorizontal: 8,
     marginBottom: 12,
@@ -1123,12 +955,6 @@ const styles = StyleSheet.create({
     marginTop: 18,
     alignItems: 'center',
     elevation: 4,
-
-    shadowColor: '#000',
-    shadowOffset:{
-      width: 0,
-      height: 3,
-    }
   },
   resultLabel: {
     fontSize: 13,
@@ -1144,11 +970,6 @@ const styles = StyleSheet.create({
     marginTop: 5,
     marginBottom: 15,
   },
-  languageImage: {
-    width: 280,
-    height: 220,
-    borderRadius: 15,
-  },
   bannerContainer:{
     height: 220,
     position: 'relative',
@@ -1156,43 +977,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bannerSubtitle:{
-    color: '#E2E8F0',
-    fontSize: 14,
-    marginTop: 4, 
-  },
-  bannerOverlay:{
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    padding: 20,
-    backgroundColor: 'rgba(15,23,42,0.72)'
-  },
-  bannerTitle:{
-    color: '#FFFFFF',
-    fontSize: 28,
-    fontWeight: '800',
-  },
-  bannerImage:{
-    width: '100%',
-    height: '100%',
-  },
   addSkillCard: {
     backgroundColor: '#FFFFFF',
     margin: 18,
     marginBottom: 5,
     borderRadius: 20,
     elevation: 4,
-    shadowColor: '#000',
-    shadowOffset:{
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
   },
-
   sectionTitle:{
     fontSize: 20,
     fontWeight: '800',
@@ -1204,152 +995,86 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 16,
   },
-
-  skillInput:{
-    height: 52,
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    borderRadius: 12,
-    paddingHorizontal: 15,
-    fontSize: 15,
-    color: '#0F172A',
-    backgroundColor: '#F8FAFC',
-    marginBottom: 10,
-
-  },
-
-skillsHeader:{
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  marginBottom: 10,
-
-},
-
-skillCounterText:{
-  fontSize: 18,
-  fontWeight: '800',
-  color: '#2563EB',
-
-},
-
-skillCounter:{
-  width: 45,
-  height: 45,
-  borderRadius: 23,
-  backgroundColor: '#DBEAFE',
-  justifyContent: 'center',
-  alignItems: 'center',
-
-},
-
-
-skillScrollView: {
-  backgroundColor: 'red',
-  justifyContent: "flex-end",
-},
-
-scrollContainer: {
+  scrollContainer: {
     padding: 20,
-
-},
-
-headingPage: {
+  },
+  headingPage: {
     color: '#0400ff',
     fontSize: 30,
-    fontWeight: 800,
+    fontWeight: '800',
     fontStyle: 'italic',
     fontFamily: 'Ariel',
     marginTop: 20,
   },
-
-subPage: {
+  subPage: {
     color: 'black',
     fontSize: 20,
-    fontWeight: 400,
     fontStyle: 'italic',
     fontFamily: 'Ariel',
   },
-
   skillsCounter: {
     backgroundColor: '#00e1ff',
     paddingVertical: 8,
     paddingHorizontal: 15,
     borderRadius: 5,
     alignSelf: 'center',
-    marginBottom: 15,
+    marginVertical: 10
   },
   skillsCounterText: {
-    color: '#fff',
+    color: '#000000',
     fontWeight: 'bold',
-    fontSize: 16,
   },
-  skillListSection: {
-    marginTop: 10,
+  filterContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+  },
+  filterButton: {
+    flex: 1,
+    paddingVertical: 8,
+    marginHorizontal: 3,
+    backgroundColor: '#E2E8F0',
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  activeFilterButton: {
+    backgroundColor: '#2563EB',
+  },
+  filterButtonText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#475569',
+  },
+  activeFilterButtonText: {
+    color: '#FFFFFF',
   },
   safeArea: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#F8FAFC',
   },
   skillsScroll: {
-    paddingBottom: 40,
+    padding: 16,
   },
-  filterContainer: { 
-    flexDirection: 'row',
-     justifyContent: 'space-between',
-      marginBottom: 15 
-    },
-  filterButton: {
-     flex: 1,
-      paddingVertical: 8, 
-      marginHorizontal: 2, 
-      backgroundColor: '#E2E8F0', 
-      borderRadius: 6, 
-      alignItems: 'center' 
-    },
-  activeFilterButton: {
-     backgroundColor: '#2563EB' 
-    },
-  filterButtonText: {
-     fontSize: 12, 
-     fontWeight: '600', 
-     color: '#475569' 
-    },
-  activeFilterButtonText: {
-     color: '#FFFFFF' 
-    },
-
-
+  skillListSection: {
+    width: '100%',
+  },
 });
 
-
-type FadeInViewProp = {
-  children: ReactNode;
-  style?: ViewStyle;
-};
-
-const FadeInView = ({children, style}: FadeInViewProp) => {
+// Paste this right above function LogInScreen(...)
+const FadeInView = (props: { children: ReactNode; style?: ViewStyle }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.timing(fadeAnim,{
+    Animated.timing(fadeAnim, {
       toValue: 1,
-      duration: 3000,
-      useNativeDriver: true
-    }
-  ).start();
-  }, [fadeAnim])
+      duration: 800,
+      useNativeDriver: true,
+    }).start();
+  }, [fadeAnim]);
 
   return (
-    <Animated.View
-    style={{
-        ...style,
-        opacity: fadeAnim,
-      }} 
-      >
-    
-      {children}
-
-      </Animated.View>   
-  )
-}
+    <Animated.View style={{ ...props.style, opacity: fadeAnim }}>
+      {props.children}
+    </Animated.View>
+  );
+};
