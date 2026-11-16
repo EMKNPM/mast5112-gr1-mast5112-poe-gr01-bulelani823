@@ -385,7 +385,7 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
 
     <View style={{flex: 1}}>
       <Text style={{fontWeight: 'bold', flex: 0, paddingTop: 30, paddingBottom: 15, justifyContent: 'center', textAlign: 'center', alignItems: 'center'}}>
-        View what your selected course says about you:
+        View what your selected food course says about you:
 
       </Text>
 
@@ -438,18 +438,23 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
 function Menu({navigation, route}:{navigation: any; route: any}){
 
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  //new elements added to fall under POE requirements
+  //used to filter and search the products inputted
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedFilter, setSelectedFilter] = useState('All');
 
   //this is the linking of the info from the adddishscreen to the menu screen
   useEffect(() => {
     if (route.params?.newDish){
       setMenuItems((prevItems) => [...prevItems, route.params.newDish]);
+      // Clear route params so it doesn't duplicate on re-renders
+      navigation.setParams({ newDish: undefined });
     }
-  }, [route.params?.newDish]
-);
+  }, [route.params?.newDish]);
 
-  const removeDishHandler = (index: number) => {
-    renderMenuItems()
-
+  //remove dish function has been fixed and to make it easier for the chef to be able to work around with the menu
+  const removeDishHandler = (indexToRemove: number) => {
+    setMenuItems((prevItems) => prevItems.filter((_, index) => index !== indexToRemove));
   };
 
    const renderMenuItems = () => {
