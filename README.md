@@ -35,6 +35,7 @@ This repository contains the source code and documentation for [Chef's Menu], an
 
 ### Edited:
 - edited the layout of the mobile app
+- Add User Button styled identically with proper spacing
 
 ### Constants:
 - the other functionalities from part 2 are still there just more improvements in part 3
