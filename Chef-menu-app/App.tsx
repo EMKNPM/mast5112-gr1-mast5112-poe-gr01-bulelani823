@@ -503,11 +503,43 @@ function Menu({navigation, route}:{navigation: any; route: any}){
           
           {/* Header Banner Section */}
           <Text style={styles.welcomeTitle}>Chef Dean's Menu</Text>
+
+          {/* Search Bar Feature */}
+          <View style={styles.inputWrapper}>
+            <TextInput
+              style={styles.modernInput}
+              placeholder="Search dishes by name or description..."
+              placeholderTextColor="#94A3B8"
+              value={searchQuery}
+              onChangeText={(text) => setSearchQuery(text)}
+            />
+          </View>
+
+          {/* Filter Section Buttons */}
+          <View style={styles.filterContainer}>
+            {['All', 'Starter', 'Main Course', 'Dessert'].map((filterOption) => (
+              <TouchableOpacity
+                key={filterOption}
+                style={[
+                  styles.filterButton,
+                  selectedFilter === filterOption && styles.activeFilterButton
+                ]}
+                onPress={() => setSelectedFilter(filterOption)}
+              >
+                <Text style={[
+                  styles.filterButtonText,
+                  selectedFilter === filterOption && styles.activeFilterButtonText
+                ]}>
+                  {filterOption}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
           
           {/* Total Dish Counter */}
           <View style={styles.skillsCounter}>
             <Text style={styles.skillsCounterText}>
-              Total Dishes: {menuItems.length}
+              Total Showing Dishes: {filteredItems.length} (Total: {menuItems.length})
             </Text>
           </View>
 
@@ -516,6 +548,12 @@ function Menu({navigation, route}:{navigation: any; route: any}){
             <View style={styles.addSkillCard}>
               <Text style={styles.sectionSubtitle}>
                 No menu items have been added yet. Please Tap 'Add New Menu Item' below to create a dish.
+              </Text>
+            </View>
+          ) : filteredItems.length === 0 ? (
+            <View style={styles.addSkillCard}>
+              <Text style={styles.sectionSubtitle}>
+                No dishes found matching your search or filter criteria.
               </Text>
             </View>
           ) : (
