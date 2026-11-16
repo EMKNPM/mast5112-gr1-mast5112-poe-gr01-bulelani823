@@ -1068,7 +1068,7 @@ languageOption: {
   },
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#697683',
   },
   skillsScroll: {
     padding: 16,
