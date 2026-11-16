@@ -24,7 +24,7 @@ type MenuItem = {
 const Stack = createNativeStackNavigator();
 
 export default function App() {
-
+const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   return(
     <NavigationContainer>
       <Stack.Navigator
@@ -63,12 +63,14 @@ export default function App() {
           >
         </Stack.Screen>
 
-        <Stack.Screen name="Dishes"
-        component={AddDish}
-        options={{
-            title: 'AddDishScreen'
-        }}
-        ></Stack.Screen>
+       <Stack.Screen 
+  name="Dishes"
+  options={{
+    title: 'AddDishScreen'
+  }}
+>
+  {(props) => <AddDish {...props} setMenuItems={setMenuItems} />}
+</Stack.Screen>
       </Stack.Navigator>
     </NavigationContainer>
   );
@@ -583,8 +585,8 @@ function Menu({navigation, route}:{navigation: any; route: any}){
   );
 
 }
-function AddDish({navigation, route}:{navigation: any; route: any}){
-  //removed the menuitems as it is duplicated and has no place within this screen
+
+function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: any }) {
   const [description, setDescription] = useState('');
   const [course, setCourse] = useState('Starter');
   const [price, setPrice] = useState('');
@@ -600,17 +602,17 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
       isEmpty(course) === false &&
       isEmpty(price) === false
     ) {
-      // Create new dish object
+      // Create new dish object with a unique identifier
       const newDish = {
-        id: Date.now().toString(),
+        id: Date.now().toString() + Math.random().toString(),
         name: txtDishes,
         description: description,
         course: course,
         price: price,
       };
   
-      // Add new dish to global state via navigation route params
-      navigation.navigate('Menu', {newDish});
+      // Append the new dish to the global menuItems array without any limits
+      setMenuItems((prevItems: any[]) => [...prevItems, newDish]);
       
       // Reset form fields and display confirmation message
       setTxtDishes('');
@@ -618,6 +620,9 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
       setPrice('');
       setError('');
       setSuccessful('Menu item successfully added!');
+
+      // Navigate back to Menu to view the continuously growing list of items
+      navigation.navigate('Menu');
     } else {
       // Show error message if validation fails
       setSuccessful('');
@@ -631,32 +636,29 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
         <View style={styles.appContainer}>
 
           <View style={styles.bannerContainer}>
-
-
-          <Image 
-          style={styles.BannerImage}
-          source={require('./images/banners.jpeg')}
-          resizeMode="center"
-          />
-
-        </View>
+            <Image 
+              style={styles.BannerImage}
+              source={require('./images/banners.jpeg')}
+              resizeMode="center"
+            />
+          </View>
           <Text style={styles.welcomeTitle}>Add a New Dish</Text>
 
-          {/*Validation Error Display of the add dish menu screen*/}
+          {/* Validation Error Display */}
           {Error !== '' && (
             <View style={styles.errorBox}>
               <Text style={styles.errorText}>{Error}</Text>
             </View>
           )}
 
-          {/*Confirmation Success Display */}
+          {/* Confirmation Success Display */}
           {successful !== '' && (
             <View style={styles.greetingCard}>
               <Text style={styles.detailsSubtitle}>{successful}</Text>
             </View>
           )}
 
-          {/* Dish Name Input of the mobile app */}
+          {/* Dish Name Input */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Dish Name:</Text>
             <TextInput
@@ -668,7 +670,7 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
             />
           </View>
 
-          {/* Description Input of the mobile app */}
+          {/* Description Input */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Description:</Text>
             <TextInput
@@ -680,7 +682,7 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
             />
           </View>
 
-          {/* Course Selection Radio Buttons to be able to select options smoothly */}
+          {/* Course Selection Radio Buttons */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Select Course:</Text>
 
@@ -724,7 +726,7 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
             </TouchableOpacity>
           </View>
 
-          {/* Price Input of the mobile application*/}
+          {/* Price Input */}
           <View style={styles.inputWrapper}>
             <Text style={styles.inputLabel}>Price (R):</Text>
             <TextInput
@@ -748,8 +750,9 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
       </ScrollView>
     </SafeAreaView>
   );
-
 }
+
+
 
 {/*the variables of the mobile app*/}
 const styles = StyleSheet.create({
