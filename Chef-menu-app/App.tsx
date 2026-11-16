@@ -9,6 +9,10 @@ import { RadioButton } from 'react-native-paper';
 import { ImageSourcePropType } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
+//ST10516653
+//Bulelani jeffrey mkhize
+//Lecturer: Fakazi Ngema
+
 type MenuItem = {
   id: string;
   name: string;
@@ -579,11 +583,10 @@ function Menu({navigation, route}:{navigation: any; route: any}){
   );
 
 }
-
 function AddDish({navigation, route}:{navigation: any; route: any}){
-  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  //removed the menuitems as it is duplicated and has no place within this screen
   const [description, setDescription] = useState('');
-  const [course, setCourse] = useState('Starter, Main Course, Dessert');
+  const [course, setCourse] = useState('Starter');
   const [price, setPrice] = useState('');
   const [Error, setError] = useState('');
   const [successful, setSuccessful] = useState('');
@@ -597,16 +600,18 @@ function AddDish({navigation, route}:{navigation: any; route: any}){
       isEmpty(course) === false &&
       isEmpty(price) === false
     ) {
-      // Create new dish object, there is also route to be able to navigate back and see the saved info
+      // Create new dish object
       const newDish = {
-        name: route.params.txtDishes,
-        description: route.params.description,
-        course: route.params.course,
-        price: route.params.price,
+        id: Date.now().toString(),
+        name: txtDishes,
+        description: description,
+        course: course,
+        price: price,
       };
   
-      // Add new dish to global state
+      // Add new dish to global state via navigation route params
       navigation.navigate('Menu', {newDish});
+      
       // Reset form fields and display confirmation message
       setTxtDishes('');
       setDescription('');
