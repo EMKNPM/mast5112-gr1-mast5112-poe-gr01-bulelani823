@@ -736,6 +736,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  mainInnerContainer: { 
+    flex: 1 
+  },
+  mainCenterContainer: {
+     alignItems: 'center' 
+  },
+
   itemName: {
     color: 'black',
     justifyContent: 'center',
