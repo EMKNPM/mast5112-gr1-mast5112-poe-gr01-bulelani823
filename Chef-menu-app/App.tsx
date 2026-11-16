@@ -468,16 +468,17 @@ function Menu({navigation, route}:{navigation: any; route: any}){
    const renderMenuItems = () => {
     const arrOutput = [];
 
-    for (let i = 0; i < menuItems.length; i++) 
+    for (let i = 0; i < filteredItems.length; i++) 
       {
       arrOutput.push(
         <View key={i} style={styles.resultCard}>
-          <Text style={styles.resultLanguage}>Name:{menuItems[i].name}</Text>
-          <Text style={styles.inputLabel}>Course: {menuItems[i].course}</Text>
-          <Text style={styles.description}>Description: {menuItems[i].description}</Text>
-          <Text style={styles.resultLabel}>Price: R{menuItems[i].price}</Text>
+        {/*menuitems are et as the filteredItems to be able to allow the menu item to be filtered and searched thus making it easier to do two different functionalities at the same time*/}
+          <Text style={styles.resultLanguage}>Name: {filteredItems[i].name}</Text>
+          <Text style={styles.inputLabel}>Course: {filteredItems[i].course}</Text>
+          <Text style={styles.description}>Description: {filteredItems[i].description}</Text>
+          <Text style={styles.resultLabel}>Price: R{filteredItems[i].price}</Text>
 
-           <TouchableOpacity onPress={() => removeDishHandler(i)}
+           <TouchableOpacity onPress={() => removeDishHandler(menuItems.indexOf(filteredItems[i]))}
           style={styles.deleteButton}>
             <Text style={styles.deleteButtonText}>Remove</Text>
 
