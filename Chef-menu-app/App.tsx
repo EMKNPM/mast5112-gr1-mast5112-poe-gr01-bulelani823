@@ -443,6 +443,7 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
 
 function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems: MenuItem[]; setMenuItems: any}){
 
+  // this website made it easier to understand how the different arrays are supposed to function based on the poe requirements: https://react.dev/learn/updating-arrays-in-state
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
 
