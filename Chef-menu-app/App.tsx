@@ -573,6 +573,7 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
 }
 
 function AddDish({ navigation, setMenuItems }: { navigation: any; setMenuItems: any }) {
+  //variables of the different components needed to add new dis
   const [description, setDescription] = useState('');
   const [course, setCourse] = useState('Starter');
   const [price, setPrice] = useState('');
