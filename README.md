@@ -25,13 +25,20 @@ This repository contains the source code and documentation for [Chef's Menu], an
 ## Changelog
 
 ### Changes:
-
+- added search function
+- added filter function
+- added edit button for the menu items
+- fixed the remove button of the menu items
+- changed background colour
+- fixed mobile layout of home screen
+- updated a few of the containers
 
 ### Edited:
-
+- edited the layout of the mobile app
+- Add User Button styled identically with proper spacing
 
 ### Constants:
-
+- the other functionalities from part 2 are still there just more improvements in part 3
 
 ## Link of Pdf for PART1
 
@@ -74,5 +81,11 @@ Group. Available at: https://www.nngroup.com/articles/ten-usability-heuristics/
 Native Components · React Native (Accessed: 7
 th September 2026)
 
-• Simplicable. 2026. Usability Requirements for application. Available at: 
+* MDN Web Docs (2026) Array.prototype.filter() - JavaScript. [online]. Available from: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter [Accessed 16 November 2026].(Supports the logic used for the Remove button and Filter function
+
+* MDN Web Docs (2026) Array.prototype.map() - JavaScript. [online]. Available from: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map [Accessed 16 November 2026].(Supports the logic used for the Edit button via Array.prototype.map() to update items in place).
+
+* MDN Web Docs (2026) String.prototype.includes() - JavaScript. [online]. Available from: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes [Accessed 16 November 2026].(Supports the substring matching used for the Search function).
+
+* Meta Platforms, Inc. (2026) Updating arrays in state - React. [online]. Available from: https://react.dev/learn/updating-arrays-in-state [Accessed 16 November 2026].(Supports state immutability principles when adding, editing, and removing items from the menuItems array).
 
