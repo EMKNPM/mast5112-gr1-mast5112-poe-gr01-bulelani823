@@ -159,6 +159,7 @@ function LogInScreen({navigation}:{navigation: any}){
       onChangeText={newText => setPhoneNumber(newText) }/> 
       </View>
 
+      {/* Continue Button */}
       <TouchableOpacity
       style={styles.primaryButton}
       activeOpacity={0.8}
@@ -187,13 +188,11 @@ function LogInScreen({navigation}:{navigation: any}){
         </Text>
       </TouchableOpacity>
 
-
-      <Button 
-      color='#3c992f'
-      title="Add User"
-      
+      {/* Add User Button styled identically with proper spacing */}
+      <TouchableOpacity
+      style={styles.secondaryButton}
+      activeOpacity={0.8}
       onPress={() =>{
-
         if ((isEmpty(Name)==false) && (isEmpty(Surname)==false) && (isEmpty(PhoneNumber)==false)){
 
         navigation.navigate('Main Screen', {
@@ -211,8 +210,11 @@ function LogInScreen({navigation}:{navigation: any}){
         setError("Please add all the fields");
       }  
       }}
-      
-      /> 
+      >
+        <Text style={styles.primaryButtonText}>
+          Add User
+        </Text>
+      </TouchableOpacity>
 
       </FadeInView> 
       </ScrollView>
@@ -971,6 +973,15 @@ languageOption: {
     paddingHorizontal: 10,
     marginBottom: 10,
     width: '100%',
+  },
+  secondaryButton: {
+    backgroundColor: '#22c55e',
+    minHeight: 52,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 12,
+    elevation: 3,
   },
   selectedLanguageOption: {
     backgroundColor: 'white',
