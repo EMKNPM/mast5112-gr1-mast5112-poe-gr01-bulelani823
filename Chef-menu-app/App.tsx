@@ -152,7 +152,7 @@ function LogInScreen({navigation}:{navigation: any}){
 
       <View style={styles.inputWrapper}>
       <Text style={styles.inputLabel}>
-         Enter your phone number: </Text> 
+         Phone number: </Text> 
       <TextInput style={styles.modernInput} 
       placeholder="Enter your Phone Number"
       placeholderTextColor="#94A3B8" 
@@ -281,7 +281,12 @@ function MainScreen({navigation, route}:{navigation: any; route: any}){
       </Text>
 
       <Text style={styles.headingPage}>Welcome to the Chef's Menu</Text>
-      <Text style={styles.subPage}>This is for our chef's to release the best dishes out to the users</Text>
+
+      <Text style={styles.subPage}>This is for our chef's to release the best dishes out to the users. There are a wide range of different
+        types of dishes that will be made by our chef.
+      </Text>
+
+      <Text style={styles.subPage}>They are: Starters, Main Courses and Desserts to choose from within those catagories.</Text>
 
       <Text style={styles.subPage}>We make sure to release and produce the best state of the art dishes by the best chefs</Text>
 
