@@ -488,6 +488,10 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
     for (let i = 0; i < filteredItems.length; i++) 
       {
       arrOutput.push(
+        //the edit page dish is going to look like this 
+        //it will have to have the same aspects as the add dish page
+        //it needs to also be able to carry the same saved information
+        //thus you would need to link it with menuItems = filterItems basically
         <View key={filteredItems[i].id} style={styles.resultCard}>
           <Text style={styles.resultLanguage}>Name: {filteredItems[i].name}</Text>
           <Text style={styles.inputLabel}>Course: {filteredItems[i].course}</Text>
