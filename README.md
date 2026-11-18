@@ -36,9 +36,11 @@ This repository contains the source code and documentation for [Chef's Menu], an
 ### Edited:
 - edited the layout of the mobile app
 - Add User Button styled identically with proper spacing
+- home page info has been lengthened
 
 ### Constants:
 - the other functionalities from part 2 are still there just more improvements in part 3
+- it is just implementing more elements to make it more functional
 
 ## Link of Pdf for PART1
 
@@ -47,6 +49,8 @@ chrome-native://pdf/link?url=content%3A%2F%2Fmedia%2Fexternal%2Fdownloads%2F3036
 ## YouTube video link
 
 https://youtu.be/zP9deU_XKDM?si=EwOKngRLvuNVM5tL (Part 2)
+
+https://youtu.be/1XBB2wReYFc (Part 3)
 
 ## References
 
