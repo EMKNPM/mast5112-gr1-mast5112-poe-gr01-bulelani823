@@ -615,9 +615,11 @@ function Menu({navigation, menuItems, setMenuItems}:{navigation: any; menuItems:
 }
 
 function AddDish({ navigation, route, setMenuItems }: { navigation: any; route?: any; setMenuItems: any }) {
+  //the variable which creates the path way to edit the dishes and go back to a edit dish screen with the saved info
   const editItem = route?.params?.editItem;
 
   const [description, setDescription] = useState(editItem ? editItem.description : '');
+  //course selection
   const [course, setCourse] = useState(editItem ? editItem.course : 'Starter');
   const [price, setPrice] = useState(editItem ? editItem.price : '');
   const [Error, setError] = useState('');
@@ -659,6 +661,7 @@ function AddDish({ navigation, route, setMenuItems }: { navigation: any; route?:
       setPrice('');
       setError('');
 
+      //navigation of the info inputted
       navigation.navigate('Menu');
     } else {
       setSuccessful('');
